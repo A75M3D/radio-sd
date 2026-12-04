@@ -2,6 +2,7 @@
   "routes": [
     { "path": "/", "title": "الرئيسية" },
     { "path": "/programs", "title": "البرامج" },
+    { "path": "/presenters", "title": "المذيعون" },
     { "path": "/news", "title": "الأخبار" },
     { "path": "/more", "title": "المزيد" },
     { "path": "/about", "title": "عن الإذاعة" },

@@ -5,7 +5,6 @@ export type SiteSettings = {
   tagline: string
   description: string
   logoUrl: string
-  streamUrl: string
   streamStatus: BroadcastStatus
 }
 
@@ -35,10 +34,20 @@ export type NewsItem = {
   published: boolean
 }
 
+export type Presenter = {
+  id: string
+  name: string
+  role: string
+  bio: string
+  imageUrl: string
+  published: boolean
+}
+
 export type AppData = {
   settings: SiteSettings
   programs: Program[]
   news: NewsItem[]
+  presenters: Presenter[]
 }
 
 export type DataMode = 'demo' | 'firebase'

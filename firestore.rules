@@ -35,5 +35,10 @@ service cloud.firestore {
       allow read: if resource.data.published == true || isAdmin();
       allow create, update, delete: if isAdmin();
     }
+
+    match /presenters/{presenterId} {
+      allow read: if resource.data.published == true || isAdmin();
+      allow create, update, delete: if isAdmin();
+    }
   }
 }

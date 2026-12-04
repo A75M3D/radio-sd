@@ -10,7 +10,7 @@ function validateImage(file: File) {
   if (file.size > MAX_IMAGE_SIZE) throw new Error('حجم الصورة يتجاوز 5 ميجابايت.')
 }
 
-export async function uploadAdminImage(file: File, collection: 'programs' | 'news', documentId: string) {
+export async function uploadAdminImage(file: File, collection: 'programs' | 'news' | 'presenters', documentId: string) {
   validateImage(file)
   if (!signerUrl) throw new Error('رفع الصور غير مهيأ بعد. أضف VITE_IMAGE_SIGNER_URL إلى إعدادات النشر.')
   const user = firebaseAuth?.currentUser

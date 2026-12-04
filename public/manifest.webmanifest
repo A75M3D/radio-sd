@@ -12,7 +12,7 @@
   "orientation": "portrait",
   "prefer_related_applications": false,
   "background_color": "#fffdfc",
-  "theme_color": "#152235",
+  "theme_color": "#c9273b",
   "categories": ["entertainment", "music", "news"],
   "icons": [
     { "src": "./icons/radio-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },

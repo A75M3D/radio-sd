@@ -7,7 +7,7 @@ export const projectIdentity = {
 }
 
 export default defineConfig({
-  base: process.env.PAGES_ROOT || process.env.GITHUB_ACTIONS ? '/kassala-radio/' : '/',
+  base: process.env.PAGES_ROOT || process.env.GITHUB_ACTIONS ? '/radio-sd/' : '/',
   plugins: [react()],
   build: {
     rollupOptions: {

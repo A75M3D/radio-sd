@@ -4,9 +4,13 @@
     <meta charset="UTF-8" />
     <title>إذاعة وتلفزيون كسلا</title>
     <script>
-      const base = '/kassala-radio/'
-      const requested = location.pathname + location.search + location.hash
-      sessionStorage.setItem('kassala-pages-redirect', requested)
+      const base = '/radio-sd/'
+      const basePath = '/radio-sd'
+      const appPath = location.pathname.startsWith(basePath)
+        ? location.pathname.slice(basePath.length)
+        : location.pathname
+      const requested = `/${appPath.replace(/^\/+/, '')}${location.search}${location.hash}`
+      try { sessionStorage.setItem('radio-sd-pages-redirect', requested) } catch { /* التخزين قد يكون معطلاً */ }
       location.replace(base)
     </script>
   </head>
