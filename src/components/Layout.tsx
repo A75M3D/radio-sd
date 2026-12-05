@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { NavLink, Outlet, useLocation } from 'react-router-dom'
 import { CalendarDays, Home, Mic2, MoreHorizontal, Newspaper } from 'lucide-react'
 import { useApp } from '../app/AppContext'
+import { BRAND_NAME, BRAND_DESCRIPTION } from '../data/brand'
 import { Brand } from './Brand'
 import { CloudCasterPlayer } from './CloudCasterPlayer'
 import { PwaInstallButton } from './PwaInstallButton'
@@ -30,14 +31,14 @@ function AppNavigation({ mobile = false }: { mobile?: boolean }) {
 }
 
 const routeMetadata: Record<string, { title: string; description: string }> = {
-  '/': { title: 'الرئيسية', description: 'المنصة الرقمية لإذاعة وتلفزيون كسلا. استمع عبر مشغل Caster.fm الرسمي.' },
-  '/programs': { title: 'البرامج', description: 'جدول البرامج المنشورة لإذاعة وتلفزيون كسلا.' },
-  '/presenters': { title: 'المذيعون', description: 'ملفات التعريف المنشورة لفريق التقديم في إذاعة وتلفزيون كسلا.' },
-  '/news': { title: 'الأخبار', description: 'الأخبار والمواد الإعلامية المنشورة من إذاعة وتلفزيون كسلا.' },
-  '/about': { title: 'عن الإذاعة', description: 'معلومات إذاعة وتلفزيون كسلا.' },
-  '/contact': { title: 'تواصل معنا', description: 'قنوات التواصل المتاحة لإذاعة وتلفزيون كسلا.' },
-  '/more': { title: 'المزيد', description: 'معلومات وخدمات إذاعة وتلفزيون كسلا.' },
-  '/admin': { title: 'استوديو الإدارة', description: 'إدارة محتوى إذاعة وتلفزيون كسلا.' },
+  '/': { title: 'الرئيسية', description: BRAND_DESCRIPTION },
+  '/programs': { title: 'البرامج', description: 'جدول البرامج المنشورة على radio.sd.' },
+  '/presenters': { title: 'المذيعون', description: 'ملفات التعريف المنشورة لفريق التقديم على radio.sd.' },
+  '/news': { title: 'الأخبار', description: 'الأخبار والمواد الإعلامية المنشورة على radio.sd.' },
+  '/about': { title: 'عن الإذاعة', description: BRAND_DESCRIPTION },
+  '/contact': { title: 'تواصل معنا', description: 'قنوات التواصل المنشورة لمنصة radio.sd.' },
+  '/more': { title: 'المزيد', description: 'معلومات وخدمات radio.sd.' },
+  '/admin': { title: 'استوديو الإدارة', description: 'إدارة محتوى وبث radio.sd.' },
 }
 
 export function Layout() {
@@ -46,7 +47,7 @@ export function Layout() {
   const metadata = routeMetadata[location.pathname] ?? routeMetadata['/']
 
   useEffect(() => {
-    document.title = `${metadata.title} | إذاعة وتلفزيون كسلا`
+    document.title = `${metadata.title} | ${BRAND_NAME}`
     const description = document.querySelector<HTMLMetaElement>('meta[name="description"]')
     description?.setAttribute('content', metadata.description)
     document.querySelector<HTMLMetaElement>('meta[property="og:title"]')?.setAttribute('content', document.title)
@@ -68,9 +69,9 @@ export function Layout() {
 
     <div className="app-workspace">
       <aside className="app-sidebar" aria-label="قائمة التطبيق">
-        <div className="app-sidebar__label">استكشف الإذاعة</div>
+        <div className="app-sidebar__label">استكشف radio.sd</div>
         <AppNavigation />
-        <div className="app-sidebar__note"><span className="app-sidebar__note-dot" /><span>البث والبرامج<br /><b>من مصدر المحطة</b></span></div>
+        <div className="app-sidebar__note"><span className="app-sidebar__note-dot" /><span>البث والبرامج<br /><b>من المصدر الرسمي</b></span></div>
       </aside>
 
       <main className={`app-main ${location.pathname === '/' ? 'app-main--home' : ''}`} key={location.pathname}>

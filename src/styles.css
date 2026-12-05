@@ -310,7 +310,7 @@ button { border: 0; cursor: pointer; }
 @media (prefers-reduced-motion: reduce) { *, *:before, *:after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; } }
 
 
-/* Kassala Radio — app-first PWA shell */
+/* radio.sd — app-first PWA shell */
 .app-shell--product { min-height: 100dvh; padding-bottom: 0; overflow: visible; background: #f4f6f9; color: #152235; }
 .app-header { position: sticky; inset-block-start: 0; z-index: 50; background: rgba(255,253,252,.94); border-bottom: 1px solid #e7eaf0; backdrop-filter: blur(18px); }
 .app-header__inner { width: min(1440px, 100% - 48px); min-height: 72px; margin-inline: auto; display: flex; align-items: center; gap: 24px; }
@@ -725,4 +725,199 @@ button:disabled { cursor: not-allowed; opacity: .62; }
 }
 @media (prefers-reduced-motion: reduce) {
   .caster-player-shell--highlight { animation: none; }
+}
+
+
+/* radio.sd identity system: clear hierarchy, calm surfaces, responsive official-player dock */
+.app-shell--product {
+  --ink: #17282c;
+  --muted: #64767a;
+  --line: #e2e9e6;
+  --paper: #f4f6f2;
+  --soft: #edf2ee;
+  --red: #d94b3d;
+  --red-dark: #a93432;
+  background: var(--paper);
+  color: var(--ink);
+}
+.app-header { background: rgba(250,251,248,.92); border-bottom-color: #e0e7e2; }
+.app-header__inner { min-height: 76px; }
+.app-header .brand { gap: 12px; }
+.app-header .brand__mark { width: 42px; height: 42px; border-radius: 14px; background: #edf5f0; color: #157463; box-shadow: 0 5px 16px rgba(23,40,44,.10); }
+.app-header .brand__copy { gap: 2px; }
+.app-header .brand__copy strong { color: #17282c; font-family: Inter, Arial, sans-serif; font-size: 19px; font-weight: 800; letter-spacing: -.045em; line-height: 1; }
+.app-header .brand__copy small { color: #738482; font-size: 9px; font-weight: 600; letter-spacing: .02em; }
+.app-header__status { color: #657873; font-size: 11px; }
+.app-header__status i { width: 7px; height: 7px; background: #9caeaa; box-shadow: 0 0 0 4px #edf2ee; }
+.app-sidebar__label { color: #8a9995; letter-spacing: .12em; }
+.app-sidebar-link { color: #647570; }
+.app-sidebar-link:hover { color: #147568; background: #edf4ef; }
+.app-sidebar-link.is-active { color: #147568; background: #e7f1eb; box-shadow: inset -3px 0 #2c8a74; }
+.app-sidebar-link.is-active svg { filter: none; }
+.app-sidebar__note { color: #74837e; background: #eef3ef; border-color: #e1e8e3; }
+.app-sidebar__note b { color: #273a38; }
+.app-sidebar__note-dot { background: #3a9b79; }
+.app-main { padding-top: 34px; }
+.app-page { max-width: 1120px; }
+.app-home { padding-bottom: 18px; }
+
+.radio-hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0,1.1fr) minmax(260px,.9fr);
+  grid-template-rows: minmax(0,1fr) auto;
+  align-items: center;
+  gap: 22px 18px;
+  min-height: 350px;
+  padding: clamp(26px,4vw,46px);
+  overflow: hidden;
+  color: #f7f8f3;
+  background: radial-gradient(ellipse at 92% 7%, rgba(51,132,111,.32), transparent 37%), linear-gradient(122deg,#15272a 0%,#203538 54%,#293b38 100%);
+  border: 1px solid rgba(24,55,50,.12);
+  border-radius: 28px;
+  box-shadow: 0 20px 48px rgba(25,48,43,.12);
+}
+.radio-hero::before,
+.radio-hero::after { content: ''; position: absolute; z-index: -1; border: 1px solid rgba(255,255,255,.09); border-radius: 50%; pointer-events: none; }
+.radio-hero::before { width: 520px; height: 520px; inset-inline-end: -240px; top: -340px; box-shadow: 0 0 0 26px rgba(255,255,255,.025),0 0 0 54px rgba(255,255,255,.022); }
+.radio-hero::after { width: 180px; height: 180px; inset-inline-start: -110px; bottom: 8px; border-color: rgba(232,185,101,.15); }
+.radio-hero__copy { position: relative; z-index: 1; min-width: 0; direction: rtl; }
+.radio-hero__eyebrow { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; color: #c1d0c9; font-size: 10px; font-weight: 700; }
+.radio-hero__eyebrow-en { color: #9bd1b8; font-size: 9px; font-weight: 800; letter-spacing: .16em; }
+.radio-hero h1 { margin: 16px 0 0; color: #fff; font-family: Inter, Arial, sans-serif; font-size: clamp(64px,8vw,100px); font-weight: 800; letter-spacing: -.075em; line-height: .88; text-align: left; }
+.radio-hero__tagline { margin: 12px 0 0; color: #eac47b; font-size: 12px; font-weight: 700; letter-spacing: .16em; }
+.radio-hero__description { max-width: 500px; margin: 17px 0 0; color: #d0dbd4; font-size: 13px; line-height: 1.95; }
+.radio-hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 22px; }
+.radio-hero__primary,
+.radio-hero__secondary { min-height: 46px; padding: 0 17px; display: inline-flex; align-items: center; justify-content: center; gap: 9px; border-radius: 12px; font-size: 11px; font-weight: 800; transition: transform .18s ease, background .18s ease, border-color .18s ease; }
+.radio-hero__primary { color: #1b2828; background: #e9c276; box-shadow: 0 8px 18px rgba(5,15,15,.16); }
+.radio-hero__primary:hover { background: #f1d18f; transform: translateY(-2px); }
+.radio-hero__secondary { color: #f3f6f0; background: rgba(255,255,255,.055); border: 1px solid rgba(255,255,255,.2); }
+.radio-hero__secondary:hover { background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.34); transform: translateY(-2px); }
+.radio-hero__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-top: 18px; color: #b6c4bd; font-size: 9px; }
+.radio-hero__status,
+.radio-hero__official { display: inline-flex; align-items: center; gap: 7px; }
+.radio-hero__status i { width: 7px; height: 7px; border-radius: 50%; background: #a8b6b0; box-shadow: 0 0 0 4px rgba(255,255,255,.08); }
+.radio-hero__status--live i { background: #77d4a9; box-shadow: 0 0 0 4px rgba(119,212,169,.13); }
+.radio-hero__official svg { color: #a8cfbb; }
+.radio-hero__visual { position: relative; min-height: 238px; display: grid; place-items: center; }
+.radio-hero__ring { position: absolute; border: 1px solid rgba(225,239,229,.16); border-radius: 50%; }
+.radio-hero__ring--outer { width: min(250px,75%); aspect-ratio: 1; box-shadow: 0 0 0 22px rgba(255,255,255,.025),0 0 0 45px rgba(255,255,255,.02); }
+.radio-hero__ring--inner { width: min(190px,58%); aspect-ratio: 1; border-color: rgba(225,239,229,.23); }
+.radio-hero__record { position: relative; z-index: 1; width: 132px; height: 132px; display: grid; place-items: center; align-content: center; gap: 7px; color: #f5f6f1; background: radial-gradient(circle at center,#2a3834 0 26%,#141f20 27% 34%,#33423c 35% 36%,#10191a 38% 100%); border: 1px solid rgba(255,255,255,.12); border-radius: 50%; box-shadow: 0 20px 34px rgba(0,0,0,.28); }
+.radio-hero__record::before { content: ''; position: absolute; inset: 10px; border: 1px solid rgba(255,255,255,.08); border-radius: 50%; }
+.radio-hero__record-core { width: 54px; height: 54px; display: grid; place-items: center; color: #203431; background: #e7bd71; border-radius: 50%; box-shadow: 0 0 0 6px rgba(231,189,113,.12); }
+.radio-hero__record > span { color: #f4f4ec; font-family: Inter,Arial,sans-serif; font-size: 9px; font-weight: 800; letter-spacing: .2em; }
+.radio-hero__wave { position: absolute; bottom: 16px; display: flex; align-items: center; gap: 4px; height: 52px; opacity: .72; }
+.radio-hero__wave i { width: 3px; display: block; border-radius: 8px; background: linear-gradient(180deg,#e9c276,#79b9a0); }
+.radio-hero__visual-caption { position: absolute; inset-inline-start: 4%; top: 17%; display: grid; gap: 4px; text-align: left; direction: ltr; }
+.radio-hero__visual-caption span { color: #a9bbb2; font-size: 7px; font-weight: 800; letter-spacing: .2em; }
+.radio-hero__visual-caption b { color: #f1f3ed; font-family: Inter,Arial,sans-serif; font-size: 13px; letter-spacing: -.03em; }
+.radio-hero__foot { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-top: 13px; color: #9eafa6; border-top: 1px solid rgba(255,255,255,.12); font-size: 9px; }
+.radio-hero__foot span:last-child { color: #c8d6ce; font-family: Inter,Arial,sans-serif; font-size: 8px; font-weight: 700; letter-spacing: .12em; }
+.app-section { margin-top: 32px; }
+.app-section__heading { margin-bottom: 13px; }
+.app-section__heading .eyebrow { color: #398873; font-size: 9px; letter-spacing: .08em; }
+.app-section__heading h2 { color: #1b2b2d; font-size: 23px; }
+.app-section__link { color: #287e6b; }
+.app-section__link:hover { color: #165c4f; }
+.app-program-card { border-color: #e1e8e3; border-radius: 16px; box-shadow: 0 5px 18px rgba(28,54,45,.035); }
+.app-program-card--featured { border-color: #b9d9cc; background: linear-gradient(145deg,#fff 62%,#f1f8f3); }
+.app-program-card__icon { color: #287e6b; background: #eaf4ee; }
+.app-program-card .eyebrow { color: #458e79; }
+.app-news-preview { border-color: #e1e8e3; box-shadow: 0 5px 18px rgba(28,54,45,.025); }
+.app-news-preview__icon { color: #287e6b; background: #eaf4ee; }
+.app-news-preview__body small { color: #458e79; }
+.app-home .empty-state { min-height: 88px; padding: 16px 18px; justify-content: flex-start; color: #687a73; background: rgba(255,255,255,.78); border: 1px solid #e1e8e3; border-radius: 14px; font-size: 11px; }
+.app-home .empty-state > svg { flex: 0 0 auto; color: #438b75; }
+
+.caster-player-shell { right: 22px; bottom: 20px; width: min(356px,calc(100vw - 44px)); color: #1c302d; background: #fff; border: 1px solid #dce6e0; border-radius: 17px; box-shadow: 0 12px 32px rgba(22,44,37,.17); }
+.caster-player-shell__heading { min-height: 46px; padding: 7px 11px; background: #f6f8f5; border-bottom-color: #e5ece7; }
+.caster-player-shell__title strong { color: #1e322e; font-size: 10px; }
+.caster-player-shell__title small { color: #6e817a; font-size: 8px; }
+.caster-player-shell__icon { width: 29px; height: 29px; color: #fff; background: #2a806c; border-radius: 9px; }
+.caster-player-shell__secure { color: #60786f; font-size: 8px; }
+.caster-player-widget { min-height: 72px; padding: 6px 8px 8px; }
+.caster-player-widget .cstrEmbed, .caster-player-widget .cstrEmbed iframe { min-height: 60px; }
+.caster-player-widget__message { margin: 4px 3px 0; color: #62756d; font-size: 8px; }
+.caster-player-widget__message svg { color: #36836d; }
+.caster-player-widget__error { color: #a93432; font-size: 9px; }
+.caster-player-shell__toggle { min-height: 30px; padding: 0 9px; display: inline-flex; align-items: center; justify-content: center; gap: 4px; flex: 0 0 auto; color: #286a58; background: #eaf4ee; border: 1px solid #d8e9df; border-radius: 9px; font-size: 8px; font-weight: 800; white-space: nowrap; }
+.caster-player-shell__toggle:hover { background: #deeee5; }
+.caster-player-shell__toggle:focus-visible { outline: 3px solid rgba(42,128,108,.35); outline-offset: 2px; }
+.caster-player-shell--collapsed .caster-player-widget { max-height: 0; min-height: 0; padding-block: 0; opacity: 0; visibility: hidden; overflow: hidden; }
+.caster-player-shell--expanded .caster-player-widget { max-height: 260px; min-height: 72px; opacity: 1; visibility: visible; }
+.caster-player-widget { transition: max-height .26s ease, opacity .18s ease, padding .26s ease; }
+
+@media (min-width: 1200px) {
+  .app-main { padding-top: 38px; }
+  .radio-hero { min-height: 370px; }
+}
+@media (min-width: 701px) and (max-width: 1050px) {
+  .radio-hero { grid-template-columns: minmax(0,1.15fr) minmax(210px,.85fr); min-height: 330px; padding: 28px; }
+  .radio-hero__visual { min-height: 210px; }
+  .radio-hero__record { width: 116px; height: 116px; }
+  .caster-player-shell { right: 15px; bottom: 16px; width: min(338px,calc(100vw - 230px)); }
+}
+@media (max-width: 700px) {
+  .app-header__inner { min-height: 64px; }
+  .app-header .brand__mark { width: 36px; height: 36px; }
+  .app-header .brand__copy strong { font-size: 17px; }
+  .app-header .brand__copy small { font-size: 8px; }
+  .app-main { padding-top: 18px; padding-bottom: calc(185px + env(safe-area-inset-bottom)); }
+  .radio-hero { grid-template-columns: 1fr; grid-template-rows: auto auto auto; gap: 7px; min-height: 0; padding: 19px 18px 15px; border-radius: 22px; }
+  .radio-hero__visual { grid-row: 1; min-height: 154px; }
+  .radio-hero__ring--outer { width: 142px; box-shadow: 0 0 0 13px rgba(255,255,255,.025),0 0 0 26px rgba(255,255,255,.02); }
+  .radio-hero__ring--inner { width: 108px; }
+  .radio-hero__record { width: 82px; height: 82px; gap: 3px; }
+  .radio-hero__record::before { inset: 6px; }
+  .radio-hero__record-core { width: 36px; height: 36px; }
+  .radio-hero__record-core svg { width: 23px; height: 23px; }
+  .radio-hero__record > span { font-size: 7px; }
+  .radio-hero__wave { bottom: 2px; height: 32px; gap: 3px; }
+  .radio-hero__wave i { width: 2px; }
+  .radio-hero__visual-caption { inset-inline-start: 2%; top: 12%; }
+  .radio-hero__visual-caption span { font-size: 6px; }
+  .radio-hero__visual-caption b { font-size: 11px; }
+  .radio-hero__copy { grid-row: 2; }
+  .radio-hero__eyebrow { gap: 6px 9px; font-size: 9px; }
+  .radio-hero__eyebrow-en { font-size: 8px; }
+  .radio-hero h1 { margin-top: 13px; font-size: clamp(60px,17vw,82px); }
+  .radio-hero__tagline { margin-top: 9px; font-size: 10px; }
+  .radio-hero__description { margin-top: 12px; font-size: 11px; line-height: 1.8; }
+  .radio-hero__actions { margin-top: 15px; }
+  .radio-hero__primary, .radio-hero__secondary { min-height: 43px; padding-inline: 12px; font-size: 10px; }
+  .radio-hero__meta { margin-top: 13px; gap: 8px 14px; font-size: 8px; }
+  .radio-hero__foot { grid-row: 3; margin-top: 10px; padding-top: 10px; align-items: flex-start; flex-direction: column; gap: 5px; font-size: 8px; }
+  .radio-hero__foot span:last-child { font-size: 7px; }
+  .app-section { margin-top: 24px; }
+  .app-section__heading h2 { font-size: 20px; }
+  .app-home .empty-state { min-height: 72px; padding: 13px; gap: 8px; font-size: 10px; }
+  .app-home .empty-state svg { width: 18px; height: 18px; }
+  .caster-player-shell { left: 50%; right: auto; bottom: calc(74px + env(safe-area-inset-bottom)); width: calc(100% - 24px); max-width: 520px; transform: translateX(-50%); border-radius: 15px; }
+  .caster-player-shell__heading { min-height: 42px; }
+  .caster-player-widget { min-height: 67px; }
+  .caster-player-widget .cstrEmbed, .caster-player-widget .cstrEmbed iframe { min-height: 56px; }
+}
+@media (min-width: 701px) and (max-width: 900px) {
+  .app-header__inner, .app-workspace { width: calc(100% - 48px); }
+  .app-header__status { display: none; }
+  .app-header__inner > .pwa-install-button { margin-inline-start: auto; }
+  .app-workspace { display: block; }
+  .app-sidebar { display: none; }
+  .app-main { min-height: calc(100dvh - 72px); padding: 24px 0 calc(180px + env(safe-area-inset-bottom)); }
+  .app-page { max-width: 760px; }
+  .radio-hero { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto auto; gap: 8px; min-height: 0; padding: 25px 28px 20px; }
+  .radio-hero__visual { grid-row: 1; min-height: 220px; }
+  .radio-hero__copy { grid-row: 2; }
+  .radio-hero h1 { font-size: clamp(68px, 10vw, 88px); }
+  .radio-hero__foot { grid-row: 3; margin-top: 6px; }
+  .app-bottom-nav { position: fixed; inset-inline: 0; bottom: 0; z-index: 60; min-height: calc(66px + env(safe-area-inset-bottom)); padding: 7px 8px calc(7px + env(safe-area-inset-bottom)); display: grid; grid-template-columns: repeat(5, 1fr); align-items: center; background: rgba(255,253,252,.97); border-top: 1px solid #e7eaf0; box-shadow: 0 -8px 26px rgba(24,39,59,.06); backdrop-filter: blur(20px); }
+  .app-tab { min-height: 48px; display: grid; place-items: center; align-content: center; gap: 3px; color: #8793a3; border-radius: 13px; font-size: 9px; font-weight: 700; }
+  .app-tab.is-active { color: #c9273b; background: #fff1f2; }
+  .caster-player-shell { position: fixed; z-index: 65; left: 50%; right: auto; bottom: calc(76px + env(safe-area-inset-bottom)); width: min(356px, calc(100vw - 48px)); transform: translateX(-50%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .radio-hero__primary, .radio-hero__secondary { transition: none; }
 }

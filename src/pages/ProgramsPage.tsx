@@ -12,10 +12,10 @@ export function ProgramsPage() {
   const todayLabel = new Intl.DateTimeFormat('ar-SD', { timeZone: STATION_TIME_ZONE, weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(new Date())
 
   return <div className="container page-container">
-    <section className="page-intro"><div><span className="eyebrow">الجدول الإذاعي</span><h1>برامجنا، <em>موعدك اليومي</em></h1><p>تعرض هذه الصفحة مواعيد البرامج المنشورة من إدارة الإذاعة.</p></div><span className="schedule-timezone">توقيت كسلا · {todayLabel}</span></section>
+    <section className="page-intro"><div><span className="eyebrow">الجدول الإذاعي</span><h1>برامجنا، <em>موعدك اليومي</em></h1><p>تعرض هذه الصفحة مواعيد البرامج المنشورة من إدارة الإذاعة.</p></div><span className="schedule-timezone">توقيت السودان · {todayLabel}</span></section>
     <div className="programs-layout">
       <aside className="programs-aside">
-        <div className="aside-card"><CalendarDays size={22} /><strong>اليوم في كسلا</strong><span>{todayLabel}</span><small>المواعيد معروضة بتوقيت كسلا.</small></div>
+        <div className="aside-card"><CalendarDays size={22} /><strong>اليوم في السودان</strong><span>{todayLabel}</span><small>المواعيد معروضة بتوقيت السودان.</small></div>
         <div className="aside-card aside-card--dark"><Mic2 size={21} /><strong>هل لديك اقتراح؟</strong><span>تواصل مع الإذاعة</span><Link to="/contact">تواصل معنا ←</Link></div>
       </aside>
       <div className="program-list">

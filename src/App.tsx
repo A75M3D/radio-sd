@@ -32,7 +32,7 @@ export default function App() {
   return <BrowserRouter basename={basename}>
     <AppProvider>
       <RestoreDeepLink />
-      <Suspense fallback={<div className="app-loading" role="status"><span /><b>جارٍ تجهيز إذاعة كسلا…</b></div>}>
+      <Suspense fallback={<div className="app-loading" role="status"><span /><b>جارٍ تجهيز radio.sd…</b></div>}>
         <Routes>
           <Route element={<Layout />}>
             <Route path="/" element={<HomePage />} />

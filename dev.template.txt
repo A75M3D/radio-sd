@@ -19,9 +19,9 @@
 <body>
   <main class="page">
     <header class="topbar">
-      <a class="brand" href="./index.html" aria-label="العودة إلى إذاعة وتلفزيون كسلا">
+      <a class="brand" href="./index.html" aria-label="العودة إلى radio.sd">
         <span class="brand-mark" aria-hidden="true">◉</span>
-        <span class="brand-copy">إذاعة وتلفزيون كسلا<small>صوت كسلا… يصل إليك أينما كنت</small></span>
+        <span class="brand-copy" dir="ltr">radio.sd<small>sudanese radio online</small></span>
       </a>
       <a class="back-link" href="./index.html">العودة إلى التطبيق <span aria-hidden="true">←</span></a>
     </header>
@@ -31,7 +31,7 @@
         <span class="eyebrow">الملف المهني · DEVELOPER PROFILE</span>
         <h1 class="dev-name" id="developer-name" dir="ltr"><span>ENG. AHMED</span><span>ABDOELKREEM</span></h1>
       <span class="dev-role">Web &amp; Application Developer · Founder &amp; CEO</span>
-      <p>المهندس أحمد عبد الكريم، <b>مطور ويب وتطبيقات ومؤسس ومدير تنفيذي</b> لـ <b>Branzar.com</b> وتطبيق <b>«سوقنا السوداني – Branzar»</b> على Google Play. أسّس وطوّر أيضًا <b>Skillzoy Academy</b> و<b>Kassala Radio</b>، وطوّر متجر المستقبل وموقع وتطبيق <b>Tazkerti</b>، إلى جانب خبرة تطوعية تزيد على عامين في الاستجابة الإنسانية والعمل المجتمعي.</p>
+      <p>المهندس أحمد عبد الكريم، <b>مطور ويب وتطبيقات ومؤسس ومدير تنفيذي</b> لـ <b>Branzar.com</b> وتطبيق <b>«سوقنا السوداني – Branzar»</b> على Google Play. أسّس وطوّر أيضًا <b>Skillzoy Academy</b> و<b>radio.sd (sudanese radio online)</b>، وطوّر متجر المستقبل وموقع وتطبيق <b>Tazkerti</b>، إلى جانب خبرة تطوعية تزيد على عامين في الاستجابة الإنسانية والعمل المجتمعي.</p>
       <div class="hero-actions">
           <a class="button button--light" href="%BASE_URL%documents/ahmed-abdoelkreem-cv.pdf" download="Ahmed-Abdoelkreem-CV.pdf"><span aria-hidden="true">↓</span> تنزيل السيرة الذاتية PDF</a>
           <a class="button button--outline" href="https://wa.me/249924299798" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">◌</span> تواصل عبر واتساب</a>
@@ -47,7 +47,7 @@
     <section class="section" aria-labelledby="summary-title">
       <div class="summary-card">
         <h2 id="summary-title">نبذة مهنية</h2>
-        <p>مطور ويب وتطبيقات يركّز على بناء منتجات رقمية في مجالات التعليم والبث الصوتي والتجارة الإلكترونية. مؤسس ومطور Skillzoy Academy وKassala Radio، ومؤسس ومدير تنفيذي لـ Branzar.com وتطبيق «سوقنا السوداني – Branzar»، كما طوّر متجر المستقبل وموقع وتطبيق Tazkerti. يجمع بين ريادة الأعمال والتطوير التقني وخبرة تطوعية تزيد على عامين في الاستجابة الإنسانية ومشروعات WASH والعمل المجتمعي.</p>
+        <p>مطور ويب وتطبيقات يركّز على بناء منتجات رقمية في مجالات التعليم والبث الصوتي والتجارة الإلكترونية. مؤسس ومطور Skillzoy Academy وradio.sd (sudanese radio online)، ومؤسس ومدير تنفيذي لـ Branzar.com وتطبيق «سوقنا السوداني – Branzar»، كما طوّر متجر المستقبل وموقع وتطبيق Tazkerti. يجمع بين ريادة الأعمال والتطوير التقني وخبرة تطوعية تزيد على عامين في الاستجابة الإنسانية ومشروعات WASH والعمل المجتمعي.</p>
       </div>
     </section>
 
@@ -85,11 +85,11 @@
           <a class="project-link" href="https://skillzoy-academy.vercel.app" target="_blank" rel="noopener noreferrer">VISIT ACADEMY ↗</a>
         </article>
         <article class="project">
-          <span class="project-mark" aria-hidden="true">K</span>
+          <span class="project-mark" aria-hidden="true">R</span>
           <span class="tag">Founder &amp; Developer</span>
-          <h3 dir="ltr">Kassala Radio</h3>
-          <p>تأسيس وتطوير منصة بث صوتي مباشر لإذاعة كسلا، لتصل إلى المستمعين عبر الإنترنت.</p>
-          <a class="project-link" href="https://kassala-radio.vercel.app" target="_blank" rel="noopener noreferrer">VISIT PLATFORM ↗</a>
+          <h3 dir="ltr">radio.sd</h3>
+          <p>تأسيس وتطوير منصة بث صوتي رقمية باسم sudanese radio online، للوصول إلى المستمعين عبر الإنترنت.</p>
+          <a class="project-link" href="https://a75m3d.github.io/radio-sd/" target="_blank" rel="noopener noreferrer">VISIT PLATFORM ↗</a>
         </article>
         <article class="project">
           <span class="project-mark" aria-hidden="true">M</span>
@@ -172,7 +172,7 @@
       </div>
     </section>
 
-    <footer><span>© 2026 · الملف المهني للمهندس أحمد عبد الكريم</span><a href="./index.html">العودة إلى إذاعة وتلفزيون كسلا ←</a></footer>
+    <footer><span>© 2026 · الملف المهني للمهندس أحمد عبد الكريم</span><a href="./index.html">العودة إلى radio.sd ←</a></footer>
   </main>
 </body>
 </html>

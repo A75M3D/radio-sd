@@ -1,5 +1,7 @@
 import { Link } from 'react-router-dom'
+import { useState } from 'react'
 import { Radio, Waves } from 'lucide-react'
+import { BRAND_NAME, BRAND_TAGLINE } from '../data/brand'
 
 function resolveLogoUrl(path?: string) {
   if (!path) return ''
@@ -12,10 +14,11 @@ function resolveLogoUrl(path?: string) {
 
 export function Brand({ compact = false, logoUrl }: { compact?: boolean; logoUrl?: string }) {
   const resolvedLogoUrl = resolveLogoUrl(logoUrl)
+  const [failedLogoUrl, setFailedLogoUrl] = useState('')
   return (
-    <Link className={`brand ${compact ? 'brand--compact' : ''}`} to="/" aria-label="العودة إلى الصفحة الرئيسية">
-      <span className="brand__mark">{resolvedLogoUrl ? <img src={resolvedLogoUrl} alt="" /> : <Waves size={compact ? 20 : 25} strokeWidth={2.5} />}</span>
-      <span className="brand__copy"><strong>إذاعة وتلفزيون</strong><b>كسلا</b></span>
+    <Link className={`brand ${compact ? 'brand--compact' : ''}`} to="/" aria-label={`${BRAND_NAME} — ${BRAND_TAGLINE}`}>
+      <span className="brand__mark">{resolvedLogoUrl && resolvedLogoUrl !== failedLogoUrl ? <img src={resolvedLogoUrl} alt="" onError={() => setFailedLogoUrl(resolvedLogoUrl)} /> : <Waves size={compact ? 20 : 25} strokeWidth={2.5} />}</span>
+      <span className="brand__copy"><strong dir="ltr">{BRAND_NAME}</strong><small dir="ltr">{BRAND_TAGLINE}</small></span>
     </Link>
   )
 }
@@ -25,5 +28,5 @@ export function StatusPill({ status }: { status: 'live' | 'offline' }) {
 }
 
 export function StationStamp() {
-  return <div className="station-stamp"><Radio size={14} /> KASSALA / LIVE</div>
+  return <div className="station-stamp"><Radio size={14} /> <bdi dir="ltr">RADIO.SD / SUDAN</bdi></div>
 }

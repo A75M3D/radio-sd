@@ -3,6 +3,7 @@ import { onAuthStateChanged, signInWithEmailAndPassword, signOut, type User } fr
 import { AlertCircle, BarChart3, Check, Cloud, ExternalLink, ImagePlus, LogIn, LogOut, Pencil, Plus, Radio, Save, Settings2, Trash2, Upload, UserRound, X } from 'lucide-react'
 import { useApp } from '../app/AppContext'
 import type { NewsItem, Presenter, Program, SiteSettings } from '../data/models'
+import { BRAND_DESCRIPTION, BRAND_NAME, BRAND_TAGLINE, publicBrandCopy, publicStationName } from '../data/brand'
 import { isAuthorizedAdmin } from '../lib/adminAccess'
 import { firebaseAuth, firebaseEnabled, firestore } from '../lib/firebase'
 import { uploadAdminImage } from '../lib/imageUpload'
@@ -104,7 +105,7 @@ export function AdminPage() {
   if (authState === 'checking') return <div className="app-loading" role="status"><span /><b>جارٍ التحقق من صلاحيات الإدارة…</b></div>
 
   if (authState !== 'authorized') return <div className="admin-login-page"><div className="admin-login-card">
-    <div className="admin-login-brand"><span><Radio size={22} /></span><div><strong>استوديو الإدارة</strong><small>إذاعة وتلفزيون كسلا</small></div></div>
+    <div className="admin-login-brand"><span><Radio size={22} /></span><div><strong>استوديو الإدارة</strong><small>radio.sd · {BRAND_TAGLINE}</small></div></div>
     <span className="eyebrow">دخول المسؤولين المصرح لهم</span><h1>تسجيل الدخول</h1><p>استخدم حساب Firebase Authentication المخوّل من إدارة المحطة.</p>
     {firebaseEnabled && firebaseAuth ? <form onSubmit={login}>
       <label>البريد الإلكتروني<input type="email" value={email} onChange={(event) => setEmail(event.target.value)} autoComplete="username" required /></label>
@@ -117,7 +118,7 @@ export function AdminPage() {
   </div></div>
 
   return <div className="admin-page"><div className="container admin-container">
-    <header className="admin-topbar"><div><span className="eyebrow">KASSALA / ADMIN</span><h1>استوديو الإدارة</h1></div><div className="admin-topbar__actions"><span className={`mode-label mode-label--${dataMode}`}><span />{dataMode === 'firebase' ? 'Firebase متصل' : 'تخزين محلي'}</span><button className="button button--soft" onClick={logout}><LogOut size={16} /> خروج</button></div></header>
+    <header className="admin-topbar"><div><span className="eyebrow" dir="ltr">RADIO.SD / ADMIN</span><h1>استوديو الإدارة</h1></div><div className="admin-topbar__actions"><span className={`mode-label mode-label--${dataMode}`}><span />{dataMode === 'firebase' ? 'Firebase متصل' : 'تخزين محلي'}</span><button className="button button--soft" onClick={logout}><LogOut size={16} /> خروج</button></div></header>
     <div className="admin-layout">
       <aside className="admin-sidebar" aria-label="أقسام الإدارة">
         <AdminNavButton active={activeTab === 'overview'} onClick={() => setActiveTab('overview')} icon={<BarChart3 size={17} />}>نظرة عامة</AdminNavButton>
@@ -158,7 +159,7 @@ function Overview({ onNavigate }: { onNavigate: (tab: AdminTab) => void }) {
   const { data, dataMode } = useApp()
   const count = { programs: data.programs.length, news: data.news.length, presenters: data.presenters.length }
   return <>
-    <div className="admin-welcome"><div><span className="eyebrow">إذاعة وتلفزيون كسلا</span><h2>إدارة المحتوى والبث.</h2><p>تُعرض البيانات المنشورة بعد إضافتها واعتمادها.</p></div><div className="admin-welcome__signal"><span className="signal-dot" /><strong>{data.settings.streamStatus === 'live' ? 'الحالة المعلنة: مباشر' : 'الحالة المعلنة: متوقف'}</strong><small>حالة الاتصال الفعلية تظهر في مشغل Caster.fm.</small></div></div>
+    <div className="admin-welcome"><div><span className="eyebrow">radio.sd · {BRAND_TAGLINE}</span><h2>إدارة المحتوى والبث.</h2><p>تُعرض البيانات المنشورة بعد إضافتها واعتمادها.</p></div><div className="admin-welcome__signal"><span className="signal-dot" /><strong>{data.settings.streamStatus === 'live' ? 'الحالة المعلنة: مباشر' : 'الحالة المعلنة: متوقف'}</strong><small>حالة الاتصال الفعلية تظهر في مشغل Caster.fm.</small></div></div>
     <div className="stats-grid"><div className="stat-card"><span>حالة المحطة المعلنة</span><strong>{data.settings.streamStatus === 'live' ? 'LIVE' : 'OFF'}</strong><small>ليست فحصاً آلياً للخادم</small></div><div className="stat-card"><span>البرامج</span><strong>{count.programs}</strong><small>برامج محفوظة</small></div><div className="stat-card"><span>الأخبار</span><strong>{count.news}</strong><small>مواد محفوظة</small></div><div className="stat-card"><span>المذيعون</span><strong>{count.presenters}</strong><small>ملفات تعريفية</small></div></div>
     <div className="admin-shortcuts"><button onClick={() => onNavigate('broadcast')}><Radio size={19} /><span><strong>تحديث معلومات المحطة</strong><small>الاسم والعبارة والحالة المعلنة</small></span><span>←</span></button><button onClick={() => onNavigate('programs')}><Settings2 size={19} /><span><strong>إدارة البرامج والجدول</strong><small>إضافة برنامج أو تحديث موعده</small></span><span>←</span></button><button onClick={() => onNavigate('presenters')}><UserRound size={19} /><span><strong>إدارة المذيعين</strong><small>تحديث ملفات التعريف والصور</small></span><span>←</span></button><button onClick={() => onNavigate('news')}><Cloud size={19} /><span><strong>إدارة الأخبار</strong><small>إضافة مادة أو تعديلها</small></span><span>←</span></button></div>
     <p className="admin-overview-source">مصدر البيانات الحالي: {dataMode === 'firebase' ? 'Firebase / Firestore' : 'التخزين المحلي لهذا المتصفح'}.</p>
@@ -166,8 +167,18 @@ function Overview({ onNavigate }: { onNavigate: (tab: AdminTab) => void }) {
 }
 
 function BroadcastSettings({ data, onSaved, saved, error }: { data: SiteSettings; onSaved: (settings: SiteSettings) => Promise<void>; saved: boolean; error: string }) {
-  const [draft, setDraft] = useState(data)
-  useEffect(() => setDraft(data), [data])
+  const [draft, setDraft] = useState(() => ({
+    ...data,
+    stationName: publicStationName(data.stationName),
+    tagline: publicBrandCopy(data.tagline, BRAND_TAGLINE),
+    description: publicBrandCopy(data.description, BRAND_DESCRIPTION),
+  }))
+  useEffect(() => setDraft({
+    ...data,
+    stationName: publicStationName(data.stationName),
+    tagline: publicBrandCopy(data.tagline, BRAND_TAGLINE),
+    description: publicBrandCopy(data.description, BRAND_DESCRIPTION),
+  }), [data])
   const change = (key: keyof SiteSettings, value: string) => setDraft((current) => ({ ...current, [key]: value } as SiteSettings))
 
   return <section className="admin-section">
@@ -177,7 +188,7 @@ function BroadcastSettings({ data, onSaved, saved, error }: { data: SiteSettings
       <div className="form-grid"><label>الحالة<select value={draft.streamStatus} onChange={(event) => change('streamStatus', event.target.value)}><option value="offline">متوقف</option><option value="live">مباشر</option></select><small>هذه الحالة يحددها المسؤول يدوياً؛ حالة الاتصال الفعلية تظهر داخل مشغل Caster.fm.</small></label></div>
       <div className="form-section-title"><Settings2 size={18} /><span>هوية المحطة</span></div>
       <div className="form-grid">
-        <label>اسم الإذاعة<input value={draft.stationName} onChange={(event) => change('stationName', event.target.value)} required /></label>
+        <label>اسم الإذاعة<input value={draft.stationName || BRAND_NAME} onChange={(event) => change('stationName', event.target.value)} required /><small>العلامة الأساسية للموقع: radio.sd</small></label>
         <label>العبارة التعريفية<input value={draft.tagline} onChange={(event) => change('tagline', event.target.value)} /></label>
         <label className="form-span-2">النبذة التعريفية<textarea rows={3} value={draft.description} onChange={(event) => change('description', event.target.value)} /></label>
         <label className="form-span-2">رابط الشعار<input value={draft.logoUrl} onChange={(event) => change('logoUrl', event.target.value)} dir="ltr" placeholder="https://…" /></label>

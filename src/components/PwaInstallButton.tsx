@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Download, ExternalLink, X } from 'lucide-react'
+import { BRAND_NAME, BRAND_TAGLINE } from '../data/brand'
 
 type InstallChoice = { outcome: 'accepted' | 'dismissed'; platform?: string }
 type BeforeInstallPromptEvent = Event & {
@@ -9,7 +10,7 @@ type BeforeInstallPromptEvent = Event & {
 
 declare global {
   interface Window {
-    __kassalaInstallPrompt?: BeforeInstallPromptEvent
+    __radioSdInstallPrompt?: BeforeInstallPromptEvent
   }
 }
 
@@ -29,12 +30,12 @@ export function PwaInstallButton({ compact = false }: { compact?: boolean }) {
     const onPrompt = (event: Event) => {
       event.preventDefault()
       promptRef.current = event as BeforeInstallPromptEvent
-      window.__kassalaInstallPrompt = promptRef.current
+      window.__radioSdInstallPrompt = promptRef.current
       setAvailable(true)
     }
     const onInstalled = () => {
       promptRef.current = null
-      window.__kassalaInstallPrompt = undefined
+      window.__radioSdInstallPrompt = undefined
       setAvailable(false)
       setInstalled(true)
     }
@@ -53,7 +54,7 @@ export function PwaInstallButton({ compact = false }: { compact?: boolean }) {
 
   const install = async () => {
     if (installed) return
-    const prompt = promptRef.current ?? window.__kassalaInstallPrompt ?? null
+    const prompt = promptRef.current ?? window.__radioSdInstallPrompt ?? null
     if (!prompt) {
       setShowHelp(true)
       return
@@ -62,7 +63,7 @@ export function PwaInstallButton({ compact = false }: { compact?: boolean }) {
       await prompt.prompt()
       const choice = await prompt.userChoice
       promptRef.current = null
-      window.__kassalaInstallPrompt = undefined
+      window.__radioSdInstallPrompt = undefined
       setAvailable(false)
       if (choice.outcome === 'accepted') setInstalled(true)
       else setShowHelp(true)
@@ -80,7 +81,7 @@ export function PwaInstallButton({ compact = false }: { compact?: boolean }) {
       type="button"
       onClick={() => void install()}
       aria-label={label}
-      title={available ? 'إضافة إذاعة كسلا إلى الشاشة الرئيسية' : label}
+      title={available ? `إضافة ${BRAND_NAME} إلى الشاشة الرئيسية` : label}
     >
       {installed ? <ExternalLink size={17} aria-hidden="true" /> : <Download size={17} aria-hidden="true" />}
       <span>{label}</span>
@@ -90,19 +91,19 @@ export function PwaInstallButton({ compact = false }: { compact?: boolean }) {
       <section className="pwa-install-modal" role="dialog" aria-modal="true" aria-labelledby="pwa-install-title">
         <button className="pwa-modal-close" type="button" onClick={() => setShowHelp(false)} aria-label="إغلاق"><X size={19} /></button>
         <span className="pwa-modal-icon"><Download size={23} /></span>
-        <span className="eyebrow">تجربة كسلا على شاشتك</span>
-        <h2 id="pwa-install-title">ثبّت إذاعة كسلا كتطبيق ويب</h2>
+        <span className="eyebrow" dir="ltr">{BRAND_TAGLINE}</span>
+        <h2 id="pwa-install-title">ثبّت <bdi dir="ltr">{BRAND_NAME}</bdi> كتطبيق ويب</h2>
         <p>استمع بسرعة من الشاشة الرئيسية، مع واجهة مستقلة وسهلة الوصول. التثبيت لا يحتاج إلى متجر تطبيقات.</p>
         <div className="pwa-install-steps">
           {isAppleMobile ? <>
             <div><b>١</b><span>افتح الرابط في Safari، ثم اضغط زر المشاركة.</span></div>
             <div><b>٢</b><span>اختر «إضافة إلى الشاشة الرئيسية» ثم اضغط «إضافة».</span></div>
           </> : /android/i.test(navigator.userAgent) ? <>
-            <div><b>١</b><span>افتح قائمة المتصفح ⋮ وأنت على رابط إذاعة كسلا.</span></div>
+            <div><b>١</b><span>افتح قائمة المتصفح ⋮ وأنت على رابط <bdi dir="ltr">{BRAND_NAME}</bdi>.</span></div>
             <div><b>٢</b><span>اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».</span></div>
           </> : <>
             <div><b>١</b><span>افتح قائمة التثبيت في شريط عنوان المتصفح، إن ظهرت.</span></div>
-            <div><b>٢</b><span>أو افتح قائمة المتصفح واختر «تثبيت إذاعة كسلا».</span></div>
+            <div><b>٢</b><span>أو افتح قائمة المتصفح واختر «تثبيت {BRAND_NAME}».</span></div>
           </>}
         </div>
         <button className="button button--primary button--full" type="button" onClick={() => setShowHelp(false)}>حسنًا، فهمت</button>

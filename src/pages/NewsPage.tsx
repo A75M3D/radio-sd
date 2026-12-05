@@ -15,7 +15,7 @@ export function NewsPage() {
   const news = [...data.news].filter((item) => item.published).sort((a, b) => b.date.localeCompare(a.date))
 
   return <div className="container page-container">
-    <section className="page-intro"><div><span className="eyebrow">من غرفة الأخبار</span><h1>أخبار <em>كسلا</em></h1><p>المواد الإخبارية المنشورة من إدارة الإذاعة.</p></div><span className="heading-mark">KASSALA / NEWS</span></section>
+    <section className="page-intro"><div><span className="eyebrow">من غرفة الأخبار</span><h1>الأخبار <em>المنشورة</em></h1><p>المواد الإخبارية المنشورة من إدارة الإذاعة.</p></div><span className="heading-mark" dir="ltr">RADIO.SD / NEWS</span></section>
     {news.length ? <div className="news-grid">{news.map((item, index) => <article className={`news-card ${index === 0 ? 'news-card--featured' : ''}`} key={item.id}>
       <div className="news-card__image" style={{ backgroundImage: `${item.imageUrl ? `linear-gradient(180deg, transparent 35%, rgba(15,26,41,.88)), url("${item.imageUrl}")` : 'linear-gradient(145deg,#273b55,#a12639)'}` }}><span>{item.category}</span><time>{formatNewsDate(item.date)}</time></div>
       <div className="news-card__body"><h2>{item.title}</h2><p>{item.excerpt}</p><button className="text-link" type="button" onClick={() => setSelected(item)}>اقرأ التفاصيل <ArrowLeft size={15} /></button></div>

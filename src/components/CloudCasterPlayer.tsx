@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
-import { AlertCircle, Headphones, Radio, RefreshCw, ShieldCheck } from 'lucide-react'
+import { AlertCircle, ChevronDown, ChevronUp, Headphones, Radio, RefreshCw, ShieldCheck } from 'lucide-react'
+import { BRAND_NAME, BRAND_TAGLINE } from '../data/brand'
 
 const EMBED_SCRIPT = 'https://cdn.cloud.caster.fm/widgets/embed.js'
 const FALLBACK_PUBLIC_TOKEN = '287cd409-f3d5-421f-80b6-d8a415ea6390'
@@ -15,6 +16,7 @@ type PlayerLoadState = 'loading' | 'ready' | 'error'
 
 export function CloudCasterPlayer() {
   const [loadState, setLoadState] = useState<PlayerLoadState>('loading')
+  const [expanded, setExpanded] = useState(false)
   const widgetRef = useRef<HTMLDivElement>(null)
   const retryRef = useRef<() => void>(() => undefined)
   const publicToken = String(import.meta.env.VITE_CASTER_PUBLIC_TOKEN || FALLBACK_PUBLIC_TOKEN)
@@ -80,20 +82,29 @@ export function CloudCasterPlayer() {
     }
   }, [])
 
-  return <section className="caster-player-shell" id="radio-player" aria-label="مشغل إذاعة كسلا الرسمي" tabIndex={-1}>
+  useEffect(() => {
+    const openPlayer = () => setExpanded(true)
+    window.addEventListener('radio:open-player', openPlayer)
+    return () => window.removeEventListener('radio:open-player', openPlayer)
+  }, [])
+
+  return <section className={`caster-player-shell ${expanded ? 'caster-player-shell--expanded' : 'caster-player-shell--collapsed'}`} id="radio-player" aria-label="مشغل radio.sd الرسمي من Caster.fm" tabIndex={-1}>
     <div className="caster-player-shell__heading">
-      <div className="caster-player-shell__title"><span className="caster-player-shell__icon"><Radio size={17} /></span><span><strong>البث المباشر</strong><small>إذاعة وتلفزيون كسلا · Caster.fm</small></span></div>
+      <div className="caster-player-shell__title"><span className="caster-player-shell__icon"><Radio size={17} /></span><span><strong>البث الإذاعي</strong><small>{BRAND_NAME} · {BRAND_TAGLINE} · Caster.fm</small></span></div>
       <span className="caster-player-shell__secure"><ShieldCheck size={13} /> مشغل رسمي</span>
+      <button className="caster-player-shell__toggle" type="button" aria-expanded={expanded} aria-controls="caster-player-widget" onClick={() => setExpanded((current) => !current)}>
+        {expanded ? <><ChevronDown size={14} /> طي المشغل</> : <><ChevronUp size={14} /> فتح المشغل</>}
+      </button>
     </div>
-    <div className="caster-player-widget">
+    <div className="caster-player-widget" id="caster-player-widget">
       <div
         ref={widgetRef}
         className="cstrEmbed"
         data-type="newStreamPlayer"
-        data-publicToken={publicToken}
+        data-publictoken={publicToken}
         data-theme="light"
         data-color="e81e4d"
-        data-channelId={channelId}
+        data-channelid={channelId}
         data-rendered="false"
       >
         <a href="https://www.caster.fm">Shoutcast Hosting</a>

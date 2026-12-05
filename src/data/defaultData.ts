@@ -1,10 +1,11 @@
 import type { AppData } from './models'
+import { BRAND_DESCRIPTION, BRAND_NAME, BRAND_TAGLINE } from './brand'
 
 export const DEFAULT_DATA: AppData = {
   settings: {
-    stationName: 'إذاعة وتلفزيون كسلا',
-    tagline: 'صوت كسلا… يصل إليك أينما كنت',
-    description: 'منصة إذاعة وتلفزيون كسلا الرقمية.',
+    stationName: BRAND_NAME,
+    tagline: BRAND_TAGLINE,
+    description: BRAND_DESCRIPTION,
     logoUrl: '/icons/radio-mark.svg',
     streamStatus: 'offline',
   },

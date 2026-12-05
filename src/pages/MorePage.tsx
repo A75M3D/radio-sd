@@ -2,6 +2,7 @@ import { ChevronLeft, ContactRound, FileText, Info, LayoutDashboard, Radio, Shie
 import { Link } from 'react-router-dom'
 import { PwaInstallButton } from '../components/PwaInstallButton'
 import { useApp } from '../app/AppContext'
+import { BRAND_NAME, BRAND_TAGLINE, publicBrandCopy } from '../data/brand'
 
 const destinations = [
   { to: '/about', title: 'عن الإذاعة', description: 'معلومات المحطة المحفوظة في الإعدادات الرسمية.', icon: Info },
@@ -12,16 +13,17 @@ const destinations = [
 
 export function MorePage() {
   const { data } = useApp()
+  const tagline = publicBrandCopy(data.settings.tagline, BRAND_TAGLINE)
   return <div className="app-page more-page">
     <section className="page-intro app-page-intro">
-      <div><span className="eyebrow">مساحة كسلا</span><h1>المزيد <em>عن إذاعتنا</em></h1><p>إعدادات المحطة وخدماتها في مكان واحد.</p></div>
-      <span className="more-page__seal"><Radio size={20} /> KASSALA</span>
+      <div><span className="eyebrow">مساحة radio.sd</span><h1>المزيد <em>عن إذاعتنا</em></h1><p>إعدادات المحطة وخدماتها في مكان واحد.</p></div>
+      <span className="more-page__seal"><Radio size={20} /> <bdi dir="ltr">RADIO.SD</bdi></span>
     </section>
 
     <section className="more-install-card">
       <div className="more-install-card__copy">
         <span className="more-install-card__icon"><ShieldCheck size={21} /></span>
-        <div><span className="eyebrow">استمع بلمسة واحدة</span><h2>أضف كسلا إلى شاشتك</h2><p>ثبّت نسخة الويب كتطبيق مستقل على هاتفك أو حاسوبك.</p></div>
+        <div><span className="eyebrow">استمع بلمسة واحدة</span><h2>أضف <bdi dir="ltr">radio.sd</bdi> إلى شاشتك</h2><p>ثبّت نسخة الويب كتطبيق مستقل على هاتفك أو حاسوبك.</p></div>
       </div>
       <PwaInstallButton />
     </section>
@@ -48,9 +50,9 @@ export function MorePage() {
     </section>
 
     <section className="more-contact-note">
-      <span className="eyebrow">إذاعة وتلفزيون كسلا</span>
-      <strong>{data.settings.tagline}</strong>
-      <span>© {new Date().getFullYear()} {data.settings.stationName || 'إذاعة وتلفزيون كسلا'}</span>
+      <span className="eyebrow" dir="ltr">{BRAND_TAGLINE}</span>
+      <strong dir="ltr">{tagline}</strong>
+      <span>© {new Date().getFullYear()} {BRAND_NAME}</span>
     </section>
   </div>
 }

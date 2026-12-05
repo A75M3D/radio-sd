@@ -1,3 +1,5 @@
+import { BRAND_TAGLINE } from '../data/brand'
+
 export const registerServiceWorker = () => {
   if ('serviceWorker' in navigator && import.meta.env.PROD) {
     window.addEventListener('load', () => {
@@ -13,7 +15,7 @@ export const updateMediaSession = (title: string, artist: string, isPlaying: boo
   navigator.mediaSession.metadata = new MediaMetadata({
     title,
     artist,
-    album: 'إذاعة وتلفزيون كسلا',
+    album: `radio.sd · ${BRAND_TAGLINE}`,
     artwork: [{ src: `${import.meta.env.BASE_URL}icons/radio-icon-512.png`, sizes: '512x512', type: 'image/png' }],
   })
   navigator.mediaSession.playbackState = isPlaying ? 'playing' : 'paused'
