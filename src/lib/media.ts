@@ -2,11 +2,9 @@ import { BRAND_TAGLINE } from '../data/brand'
 
 export const registerServiceWorker = () => {
   if ('serviceWorker' in navigator && import.meta.env.PROD) {
-    window.addEventListener('load', () => {
-      const appBase = new URL(import.meta.env.BASE_URL, window.location.origin)
-      const serviceWorkerUrl = new URL('sw.js', appBase)
-      navigator.serviceWorker.register(serviceWorkerUrl, { scope: appBase.pathname }).catch(() => undefined)
-    })
+    const appBase = new URL(import.meta.env.BASE_URL, window.location.origin)
+    const serviceWorkerUrl = new URL('sw.js', appBase)
+    navigator.serviceWorker.register(serviceWorkerUrl, { scope: appBase.pathname }).catch(() => undefined)
   }
 }
 

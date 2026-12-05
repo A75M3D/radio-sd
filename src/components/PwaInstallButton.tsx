@@ -7,11 +7,22 @@ type BeforeInstallPromptEvent = Event & {
   prompt: () => Promise<void>
   userChoice: Promise<InstallChoice>
 }
+const INSTALL_PROMPT_READY_EVENT = 'radio:installpromptready'
 
 declare global {
   interface Window {
     __radioSdInstallPrompt?: BeforeInstallPromptEvent
+    __radioSdInstallListener?: boolean
   }
+}
+
+if (typeof window !== 'undefined' && !window.__radioSdInstallListener) {
+  window.__radioSdInstallListener = true
+  window.addEventListener('beforeinstallprompt', (event) => {
+    event.preventDefault()
+    window.__radioSdInstallPrompt = event as BeforeInstallPromptEvent
+    window.dispatchEvent(new Event(INSTALL_PROMPT_READY_EVENT))
+  })
 }
 
 function isStandalone() {
@@ -27,11 +38,11 @@ export function PwaInstallButton({ compact = false }: { compact?: boolean }) {
 
   useEffect(() => {
     setInstalled(isStandalone())
-    const onPrompt = (event: Event) => {
-      event.preventDefault()
-      promptRef.current = event as BeforeInstallPromptEvent
-      window.__radioSdInstallPrompt = promptRef.current
-      setAvailable(true)
+    promptRef.current = window.__radioSdInstallPrompt ?? null
+    setAvailable(Boolean(promptRef.current))
+    const onPrompt = () => {
+      promptRef.current = window.__radioSdInstallPrompt ?? null
+      setAvailable(Boolean(promptRef.current))
     }
     const onInstalled = () => {
       promptRef.current = null
@@ -42,11 +53,11 @@ export function PwaInstallButton({ compact = false }: { compact?: boolean }) {
     const onDisplayModeChange = () => setInstalled(isStandalone())
     const media = window.matchMedia?.('(display-mode: standalone)')
 
-    window.addEventListener('beforeinstallprompt', onPrompt)
+    window.addEventListener(INSTALL_PROMPT_READY_EVENT, onPrompt)
     window.addEventListener('appinstalled', onInstalled)
     media?.addEventListener?.('change', onDisplayModeChange)
     return () => {
-      window.removeEventListener('beforeinstallprompt', onPrompt)
+      window.removeEventListener(INSTALL_PROMPT_READY_EVENT, onPrompt)
       window.removeEventListener('appinstalled', onInstalled)
       media?.removeEventListener?.('change', onDisplayModeChange)
     }
@@ -99,7 +110,7 @@ export function PwaInstallButton({ compact = false }: { compact?: boolean }) {
             <div><b>١</b><span>افتح الرابط في Safari، ثم اضغط زر المشاركة.</span></div>
             <div><b>٢</b><span>اختر «إضافة إلى الشاشة الرئيسية» ثم اضغط «إضافة».</span></div>
           </> : /android/i.test(navigator.userAgent) ? <>
-            <div><b>١</b><span>افتح قائمة المتصفح ⋮ وأنت على رابط <bdi dir="ltr">{BRAND_NAME}</bdi>.</span></div>
+            <div><b>١</b><span>افتح الرابط في Chrome أو متصفح يدعم التثبيت، وليس داخل متصفح تطبيق آخر.</span></div>
             <div><b>٢</b><span>اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».</span></div>
           </> : <>
             <div><b>١</b><span>افتح قائمة التثبيت في شريط عنوان المتصفح، إن ظهرت.</span></div>
