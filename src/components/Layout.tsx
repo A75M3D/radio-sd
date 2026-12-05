@@ -59,6 +59,7 @@ export function Layout() {
   }, [metadata, location.pathname])
 
   return <div className="app-shell app-shell--product">
+    <a className="skip-link" href="#main-content">تخطَّ إلى المحتوى</a>
     <header className="app-header">
       <div className="app-header__inner">
         <Brand logoUrl={data.settings.logoUrl} />
@@ -74,7 +75,7 @@ export function Layout() {
         <div className="app-sidebar__note"><span className="app-sidebar__note-dot" /><span>البث والبرامج<br /><b>من المصدر الرسمي</b></span></div>
       </aside>
 
-      <main className={`app-main ${location.pathname === '/' ? 'app-main--home' : ''}`} key={location.pathname}>
+      <main id="main-content" tabIndex={-1} className={`app-main ${location.pathname === '/' ? 'app-main--home' : ''}`} key={location.pathname}>
         <Outlet />
       </main>
     </div>

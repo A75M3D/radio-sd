@@ -39,10 +39,10 @@ export function HomePage() {
       <div className="radio-hero__copy">
         <div className="radio-hero__eyebrow"><span className="radio-hero__eyebrow-en" dir="ltr">{BRAND_TAGLINE}</span><span>{BRAND_AR_TAGLINE}</span></div>
         <h1 id="radio-hero-title" dir="ltr">{BRAND_NAME}</h1>
-        <p className="radio-hero__tagline" dir="ltr">{BRAND_TAGLINE}</p>
-        <p className="radio-hero__description">تابع البث عبر المشغل الرسمي، واستكشف البرامج والأخبار التي تنشرها إدارة المحطة.</p>
+        <p className="radio-hero__tagline">صوت السودان يجمعنا.</p>
+        <p className="radio-hero__description">استمع عبر مشغل البث الرسمي، واكتشف البرامج والأخبار التي تنشرها إدارة المحطة. لا يبدأ الصوت إلا باختيارك.</p>
         <div className="radio-hero__actions">
-          <button className="radio-hero__primary" type="button" onClick={openOfficialPlayer}><Headphones size={18} /> افتح مشغل البث</button>
+          <button className="radio-hero__primary" type="button" onClick={openOfficialPlayer}><Headphones size={18} /> استمع الآن</button>
           <Link className="radio-hero__secondary" to="/programs">استكشف البرامج <ArrowLeft size={16} /></Link>
         </div>
         <div className="radio-hero__meta">

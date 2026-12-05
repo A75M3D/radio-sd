@@ -1,7 +1,7 @@
 export const BRAND_NAME = 'radio.sd'
 export const BRAND_TAGLINE = 'sudanese radio online'
-export const BRAND_AR_TAGLINE = 'راديو السودان عبر الإنترنت'
-export const BRAND_DESCRIPTION = 'منصة radio.sd للاستماع عبر مشغل Caster.fm الرسمي ومتابعة البرامج والمحتوى المنشور من المحطة.'
+export const BRAND_AR_TAGLINE = 'الإذاعات السودانية أونلاين'
+export const BRAND_DESCRIPTION = 'radio.sd — الإذاعات السودانية أونلاين. صوت السودان يجمعنا. استمع عبر مشغل Caster.fm الرسمي وتابع البرامج والمحتوى المنشور من المحطة.'
 
 const LEGACY_BRAND = /\bKassala\b|كسلا|khartoumradio\.radio/i
 

@@ -6,7 +6,7 @@
   "type": "module",
   "scripts": {
     "dev": "cp index.source.html index.html && cp dev.template.txt dev.html && vite --host 0.0.0.0 --port 3000",
-    "build": "cp index.source.html index.html && cp dev.template.txt dev.html && tsc -b && vite build",
+    "build": "cp index.source.html index.html && cp dev.template.txt dev.html && tsc -b && vite build && node scripts/prerender-pages.mjs",
     "build:pages": "cp index.source.html index.html && cp dev.template.txt dev.html && tsc -b && PAGES_ROOT=true vite build && rm -rf assets && cp -R dist/* .",
     "preview": "vite preview --host 0.0.0.0 --port 3000"
   },
