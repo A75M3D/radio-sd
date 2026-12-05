@@ -987,3 +987,114 @@ button:disabled { cursor: not-allowed; opacity: .62; }
   .radio-hero__ring--outer, .radio-hero__ring--inner { animation: none !important; }
   .skip-link { transition: none; }
 }
+
+
+/* Final radio.sd design system: official navy, signal red, clear surfaces and a usable player */
+:root {
+  color-scheme: light;
+  --radio-navy: #123b5d;
+  --radio-ice: #f2f7fb;
+  --radio-red: #e81e4d;
+  --radio-text: #173b56;
+  --radio-muted: #647d90;
+  --radio-border: #d9e5ee;
+  --radio-surface: #fff;
+}
+.app-shell--product {
+  --ink: #173b56;
+  --muted: #647d90;
+  --line: #d9e5ee;
+  --paper: #f2f7fb;
+  --soft: #eaf2f8;
+  --red: #e81e4d;
+  --red-dark: #b9173c;
+  background: #f2f7fb;
+  color: #173b56;
+}
+.app-header { background: rgba(255,255,255,.95); border-bottom-color: #d9e5ee; box-shadow: 0 4px 18px rgba(18,59,93,.045); }
+.app-header__inner { min-height: 82px; }
+.app-header .brand { gap: 0; }
+.app-header .brand__mark { width: 116px; height: 78px; display: block; overflow: visible; background: transparent; border-radius: 0; box-shadow: none; }
+.app-header .brand__mark img { width: 100%; height: 100%; object-fit: contain; border-radius: 0; }
+.app-header .brand__copy { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+.app-header__status { color: #667f92; }
+.app-header__status i { background: #e81e4d; box-shadow: 0 0 0 4px #fde8ee; }
+.app-sidebar__label { color: #879bad; }
+.app-sidebar-link { color: #58738a; }
+.app-sidebar-link:hover, .app-sidebar-link.is-active { color: #d51f48; background: #fff; }
+.app-sidebar-link.is-active { box-shadow: 0 7px 22px rgba(18,59,93,.09), inset -3px 0 #e81e4d; }
+.app-sidebar__note { color: #647d90; background: linear-gradient(145deg,#fff,#eff5fa); border-color: #d9e5ee; }
+.app-sidebar__note b, .app-section__heading h2, .app-program-card h3 { color: #123b5d; }
+.app-sidebar__note-dot { background: #e81e4d; }
+.app-main { padding-top: 28px; }
+.app-home { padding-bottom: 28px; }
+.radio-hero {
+  background: radial-gradient(ellipse at 82% 4%,rgba(232,30,77,.2),transparent 36%), radial-gradient(ellipse at 15% 100%,rgba(45,127,171,.28),transparent 40%), linear-gradient(125deg,#0d2f4a 0%,#123b5d 56%,#174e70 100%);
+  border-color: rgba(255,255,255,.1);
+  box-shadow: 0 24px 56px rgba(18,59,93,.18);
+}
+.radio-hero__eyebrow { color: #d2e2ed; }
+.radio-hero__eyebrow-en { color: #b7d9ec; }
+.radio-hero__tagline { color: #ffd8e1; letter-spacing: 0; }
+.radio-hero__description { color: #d4e2ec; }
+.radio-hero__primary { color: #fff; background: linear-gradient(135deg,#f02c59,#d61645); box-shadow: 0 10px 24px rgba(232,30,77,.32); }
+.radio-hero__primary:hover { background: #c91842; }
+.radio-hero__secondary { color: #f4f8fb; border-color: rgba(255,255,255,.27); }
+.radio-hero__meta { color: #bfd0dc; }
+.radio-hero__official svg { color: #d6e6f0; }
+.radio-hero__record-core { color: #fff; background: #e81e4d; box-shadow: 0 0 0 7px rgba(232,30,77,.2),0 8px 24px rgba(232,30,77,.24); }
+.radio-hero__wave i { background: linear-gradient(180deg,#f4c779,#a5c8d9); }
+.radio-hero__foot { color: #bfd0dc; border-color: rgba(255,255,255,.16); }
+.app-section__heading .eyebrow, .app-section__link, .app-program-card__icon, .app-program-card .eyebrow, .app-news-preview__icon, .app-news-preview__body small { color: #d51f48; }
+.app-section__link:hover { color: #a71337; }
+.app-program-card, .app-news-preview { border-color: #dce7ef; box-shadow: 0 7px 22px rgba(18,59,93,.045); }
+.app-program-card--featured { border-color: #f1cbd5; background: linear-gradient(145deg,#fff 62%,#fff5f7); }
+.app-program-card__icon, .app-news-preview__icon { color: #d51f48; background: #fde8ee; }
+.app-program-card p, .app-news-preview__body span { color: #6c8395; }
+.app-program-card__footer { border-color: #e7eef3; color: #879bad; }
+.app-program-card__footer span:first-child, .app-news-preview__body strong { color: #173b56; }
+.app-bottom-nav { background: rgba(255,255,255,.97); border-top-color: #d9e5ee; box-shadow: 0 -8px 24px rgba(18,59,93,.08); }
+.app-tab { color: #8194a4; }
+.app-tab.is-active { color: #d51f48; background: #fff0f3; }
+.app-live-card { background: radial-gradient(circle at 14% 110%,rgba(232,30,77,.34),transparent 34%),linear-gradient(118deg,#103451,#123b5d 62%,#174b6b); box-shadow: 0 20px 45px rgba(18,59,93,.17); }
+.app-live-play { color: #fff; background: #e81e4d; box-shadow: 0 10px 22px rgba(232,30,77,.3); }
+.app-live-play:hover { background: #ca1742; }
+.app-news-preview:hover, .app-program-card:hover { border-color: #efb9c6; }
+.app-home .empty-state { color: #607b90; background: rgba(255,255,255,.92); border-color: #d9e5ee; }
+.app-home .empty-state > svg { color: #e81e4d; }
+
+/* Keep the mini-player action visible; give the official embedded stream enough room for its play control. */
+.caster-player-shell { z-index: 65; color: #173b56; background: #fff; border-color: #d2e0ea; box-shadow: 0 16px 40px rgba(9,38,61,.24); }
+.caster-player-shell__heading { min-height: 54px; background: #f7fafc; border-bottom-color: #e3edf3; }
+.caster-player-shell__title strong { color: #123b5d; font-size: 11px; }
+.caster-player-shell__title small { color: #6d8395; font-size: 9px; }
+.caster-player-shell__icon { color: #fff; background: #123b5d; }
+.caster-player-shell__secure { color: #687f92; }
+.caster-player-shell__toggle { min-height: 38px; padding-inline: 12px; color: #fff; background: #e81e4d; border: 1px solid #e81e4d; border-radius: 11px; font-size: 10px; box-shadow: 0 5px 14px rgba(232,30,77,.2); }
+.caster-player-shell__toggle:hover { color: #fff; background: #c91842; }
+.caster-player-shell--expanded { max-height: min(76dvh,620px); }
+.caster-player-shell--expanded .caster-player-widget { max-height: calc(76dvh - 62px); min-height: 320px; padding: 8px; overflow-y: auto; opacity: 1; visibility: visible; }
+.caster-player-widget { background: #fff; }
+.caster-player-widget .cstrEmbed { width: 100%; min-height: 280px; }
+.caster-player-widget .cstrEmbed iframe { display: block; width: 100% !important; height: clamp(280px,40dvh,460px) !important; min-height: 280px; border: 0; border-radius: 11px; }
+.caster-player-widget__message { color: #60788c; font-size: 9px; }
+.caster-player-widget__error { color: #a8172f; }
+@media (max-width: 700px) {
+  .app-header__inner { min-height: 68px; }
+  .app-header .brand__mark { width: 98px; height: 66px; }
+  .app-main { padding-top: 17px; padding-bottom: calc(190px + env(safe-area-inset-bottom)); }
+  .radio-hero { border-radius: 23px; }
+  .radio-hero__visual-caption span { color: #d0deea; }
+  .radio-hero__visual-caption b { color: #fff; }
+  .caster-player-shell { right: auto; left: 50%; bottom: calc(74px + env(safe-area-inset-bottom)); width: calc(100% - 24px); max-width: 520px; transform: translateX(-50%); border-radius: 16px; }
+  .caster-player-shell__heading { min-height: 50px; padding: 6px 9px; gap: 8px; }
+  .caster-player-shell__secure { display: none; }
+  .caster-player-shell__toggle { min-height: 38px; padding-inline: 10px; white-space: nowrap; }
+  .caster-player-shell--expanded { max-height: calc(100dvh - 88px - env(safe-area-inset-bottom)); }
+  .caster-player-shell--expanded .caster-player-widget { max-height: calc(100dvh - 145px - env(safe-area-inset-bottom)); min-height: 300px; }
+  .caster-player-widget .cstrEmbed, .caster-player-widget .cstrEmbed iframe { min-height: 270px; }
+  .caster-player-widget .cstrEmbed iframe { height: clamp(270px,40dvh,420px) !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .radio-hero__ring--outer, .radio-hero__ring--inner, .caster-player-shell, .caster-player-widget { animation: none !important; transition: none !important; }
+}

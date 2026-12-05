@@ -6,7 +6,7 @@ export const DEFAULT_DATA: AppData = {
     stationName: BRAND_NAME,
     tagline: BRAND_TAGLINE,
     description: BRAND_DESCRIPTION,
-    logoUrl: '/icons/radio-mark.svg',
+    logoUrl: '/images/radio-sd-official-logo.webp',
     streamStatus: 'offline',
   },
   programs: [],

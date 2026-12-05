@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { AlertCircle, ChevronDown, ChevronUp, Headphones, Radio, RefreshCw, ShieldCheck } from 'lucide-react'
+import { AlertCircle, ChevronDown, Headphones, Play, Radio, RefreshCw, ShieldCheck } from 'lucide-react'
 import { BRAND_NAME, BRAND_TAGLINE } from '../data/brand'
 
 const EMBED_SCRIPT = 'https://cdn.cloud.caster.fm/widgets/embed.js'
@@ -93,7 +93,7 @@ export function CloudCasterPlayer() {
       <div className="caster-player-shell__title"><span className="caster-player-shell__icon"><Radio size={17} /></span><span><strong>البث الإذاعي</strong><small>{BRAND_NAME} · {BRAND_TAGLINE} · Caster.fm</small></span></div>
       <span className="caster-player-shell__secure"><ShieldCheck size={13} /> مشغل رسمي</span>
       <button className="caster-player-shell__toggle" type="button" aria-expanded={expanded} aria-controls="caster-player-widget" onClick={() => setExpanded((current) => !current)}>
-        {expanded ? <><ChevronDown size={14} /> طي المشغل</> : <><ChevronUp size={14} /> فتح المشغل</>}
+        {expanded ? <><ChevronDown size={14} /> إخفاء المشغل</> : <><Play size={13} fill="currentColor" /> استمع الآن</>}
       </button>
     </div>
     <div className="caster-player-widget" id="caster-player-widget">

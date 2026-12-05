@@ -4,12 +4,14 @@ import { Radio, Waves } from 'lucide-react'
 import { BRAND_NAME, BRAND_TAGLINE } from '../data/brand'
 
 function resolveLogoUrl(path?: string) {
-  if (!path) return ''
-  if (/^https:\/\//i.test(path)) return path
-  if (!path.startsWith('/')) return ''
+  const configuredPath = !path || /(?:^|\/)radio-mark\.svg$/i.test(path)
+    ? '/images/radio-sd-official-logo.webp'
+    : path
+  if (/^https:\/\//i.test(configuredPath)) return configuredPath
+  if (!configuredPath.startsWith('/')) return ''
   const base = import.meta.env.BASE_URL
-  if (path.startsWith(base)) return path
-  return `${base}${path.replace(/^\/+/, '')}`
+  if (configuredPath.startsWith(base)) return configuredPath
+  return `${base}${configuredPath.replace(/^\/+/, '')}`
 }
 
 export function Brand({ compact = false, logoUrl }: { compact?: boolean; logoUrl?: string }) {

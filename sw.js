@@ -1,11 +1,14 @@
-const CACHE_NAME = 'kassala-radio-shell-v4'
+const CACHE_NAME = 'kassala-radio-shell-v5'
 const APP_ROOT = new URL('./', self.registration.scope).toString()
 const SHELL = [
   APP_ROOT,
   new URL('./manifest.webmanifest', APP_ROOT).toString(),
+  new URL('./images/radio-sd-official-logo.webp', APP_ROOT).toString(),
+  new URL('./icons/favicon-32.png', APP_ROOT).toString(),
+  new URL('./icons/apple-touch-icon.png', APP_ROOT).toString(),
   new URL('./icons/radio-icon-192.png', APP_ROOT).toString(),
   new URL('./icons/radio-icon-512.png', APP_ROOT).toString(),
-  new URL('./icons/radio-mark.svg', APP_ROOT).toString(),
+  new URL('./icons/radio-maskable-512.png', APP_ROOT).toString(),
 ]
 
 self.addEventListener('install', (event) => {
